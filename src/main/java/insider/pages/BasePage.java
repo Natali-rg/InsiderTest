@@ -1,5 +1,6 @@
-package  insider.pages;
+package insider.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -17,10 +18,12 @@ public class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
+    @Step("Click on element: {locator}")
     protected void click(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
+    @Step("Check if element is displayed: {locator}")
     protected boolean isElementDisplayed(By locator) {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).isDisplayed();

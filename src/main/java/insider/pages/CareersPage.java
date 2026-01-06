@@ -1,8 +1,8 @@
 package insider.pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-
 
 public class CareersPage extends BasePage {
     private By locationsBlock = By.id("career-find-our-calling");
@@ -13,6 +13,7 @@ public class CareersPage extends BasePage {
         super(driver);
     }
 
+    @Step("Verify that Location, Teams, and Life at Insider blocks are displayed")
     public boolean areBlocksDisplayed() {
         return isElementDisplayed(locationsBlock) &&
                 isElementDisplayed(teamsBlock) &&

@@ -2,59 +2,74 @@ package insiderTest.tests;
 
 import insider.pages.CareersPage;
 import insider.pages.QAJobsPage;
+import insider.utils.Constants;
 import insiderTest.base.BaseTest;
 import insider.pages.HomePage;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+@Epic("Insider Website Tests")
+@Feature("Careers and Job Application Flow")
 public class UiTests extends BaseTest {
 
-    @Test
-    public void testOneCheckHomePage() throws InterruptedException {
-        // 1. Visit Home Page
-        driver.get("https://useinsider.com/");
+    @Test(description = "1. Check Insider home page is opened")
+    @Description("Verify that the home page title is correct.")
+    public void testOneCheckHomePage() {
+        driver.get(Constants.URL_HOME);
         HomePage homePage = new HomePage(driver);
         Assert.assertEquals(driver.getTitle(),"Insider One | #1 Platform for AI-Powered Customer Engagement");
     }
-    @Test
-    public void testTwoSelectCompanyCareersAndBlocks() throws InterruptedException{
-        // 2. Select Company -> Careers and check blocks
-        driver.get("https://useinsider.com/");
-        Thread.sleep(4000);
+
+    @Test(description = "2. Check Career page blocks")
+    @Description("Navigate to Careers page and check Locations, Teams, and Life at Insider blocks.")
+    public void testTwoSelectCompanyCareersAndBlocks() throws InterruptedException {
+        driver.get(Constants.URL_HOME);
+        Thread.sleep(Constants.SLEEP_MEDIUM); // Constant usage
+
         HomePage homePage = new HomePage(driver);
         homePage.goToCareersPage();
+
         CareersPage careersPage = new CareersPage(driver);
         Assert.assertTrue(careersPage.areBlocksDisplayed(), "Career page blocks are missing");
     }
-    @Test
+
+    @Test(description = "3. Check Job List Presence with Filters")
+    @Description("Filter jobs by Istanbul and Quality Assurance, verify list is not empty.")
     public void testThreeCheckJobsList() throws InterruptedException {
-        // 3. Go to QA Careers and Filter Istanbul, Turkey
-        driver.get("https://useinsider.com/careers/quality-assurance/");
-        Thread.sleep(5000);
+        driver.get(Constants.URL_QA_JOBS);
+        Thread.sleep(Constants.SLEEP_EXTRA_LONG); // Constant usage
         QAJobsPage qaPage = new QAJobsPage(driver);
         qaPage.clickSeeAllQaJobs();
         qaPage.filterJobs();
         Assert.assertTrue(qaPage.checkJobListPresence(), "Job list is empty");
     }
-    @Test
+
+    @Test(description = "4. Validate Job Details")
+    @Description("Ensure all listed jobs match Position, Department, and Location criteria.")
     public void testFourCheckFieldsToContainCorrectData() throws InterruptedException {
-        // 4. Validate Job Details
-        driver.get("https://useinsider.com/careers/quality-assurance/");
+        driver.get(Constants.URL_QA_JOBS);
         QAJobsPage qaPage = new QAJobsPage(driver);
         qaPage.clickSeeAllQaJobs();
         qaPage.filterJobs();
-        Thread.sleep(4000);
+        Thread.sleep(Constants.SLEEP_MEDIUM); // Constant usage
         Assert.assertTrue(qaPage.validateJobDetails(), "Job details do not match criteria");
     }
-    @Test
-    public void testFiveCheckRedirectLever() throws InterruptedException{
-        driver.get("https://useinsider.com/careers/quality-assurance/");
+
+    @Test(description = "5. Check Redirect to Lever")
+    @Description("Click View Role and verify redirection to Lever application form.")
+    public void testFiveCheckRedirectLever() throws InterruptedException {
+        driver.get(Constants.URL_QA_JOBS);
         QAJobsPage qaPage = new QAJobsPage(driver);
         qaPage.clickSeeAllQaJobs();
         qaPage.filterJobs();
-        Thread.sleep(4000);
+        Thread.sleep(Constants.SLEEP_MEDIUM); // Constant usage
+
         qaPage.clickViewRoleAndSwitch();
-        Thread.sleep(3000);
+        Thread.sleep(Constants.SLEEP_MEDIUM); // Constant usage
+
         Assert.assertTrue(driver.getCurrentUrl().contains("lever.co"), "Not redirected to Lever application form");
     }
 }

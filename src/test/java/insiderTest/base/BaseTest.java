@@ -1,9 +1,7 @@
 package insiderTest.base;
 
+import insider.utils.DriverFactory;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.*;
 
 import java.time.Duration;
@@ -15,14 +13,8 @@ public class BaseTest {
     @BeforeClass
     @Parameters("browser")
     public void setUp(@Optional("chrome") String browser) {
-        if (browser.equalsIgnoreCase("firefox")) {
-            driver = new FirefoxDriver();
-        } else {
-            ChromeOptions options = new ChromeOptions();
-            options.addArguments("--start-maximized");
-            // options.addArguments("--headless"); // Uncomment for CI/CD
-            driver = new ChromeDriver(options);
-        }
+        // Використовуємо фабрику для створення драйвера
+        driver = DriverFactory.createDriver(browser);
 
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
         driver.manage().window().maximize();

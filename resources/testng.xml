@@ -1,6 +1,13 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Insider Automation Suite" verbose="1" parallel="tests" thread-count="2">
 
+    <!-- Підключаємо Allure Listener для генерації звітів -->
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <!-- Ваш кастомний слухач для скріншотів -->
+        <listener class-name="insiderTest.base.TestListener"/>
+    </listeners>
+
     <test name="Chrome Tests">
         <parameter name="browser" value="chrome"/>
         <classes>
